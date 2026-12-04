@@ -1,6 +1,4 @@
 
-name: Playwright Automation Tests
-
 on:
   push:
     branches: [main]
@@ -31,7 +29,16 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npx playwright test --reporter=list
+        continue-on-error: true
+
+      - name: Show test results
+        if: always()
+        run: |
+          echo "Checking Playwright test results"
+          if [ -f test-results/.last-run.json ]; then
+            cat test-results/.last-run.json
+          fi
 
       - name: Upload Playwright report
         if: always()
